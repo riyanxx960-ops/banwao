@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://riyanxx960-ops.github.io/banwao/sitemap.xml

@@ -134,6 +134,8 @@ banwao/
 ├── tools/
 │   └── og-card.html    # og.png generate karne ka source
 ├── .nojekyll           # GitHub Pages ke liye
+├── robots.txt
+├── sitemap.xml
 └── README.md
 ```
 
