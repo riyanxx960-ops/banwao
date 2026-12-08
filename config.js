@@ -12,7 +12,7 @@
       Example: "https://formspree.io/f/xxxxxxxx"
 
    5) adminPassHash: admin login ka SHA-256 hash.
-      Default passcode: Banwao@2026
+      Passcode owner ke paas hai (repo me public nahi).
       Badalne ke liye tools/passcode.html kholein.
    6) leadsEndpoint: optional. Agar aapke paas leads ka JSON API ho
       toh admin dashboard wahan se leads load karega.
@@ -28,7 +28,7 @@ window.BANWAO_CONFIG = {
   instagram: "",                  // optional
   formEndpoint: "",               // optional (Formspree etc.)
 
-  // Admin login (admin.html). Default passcode: Banwao@2026
-  adminPassHash: "7bfcd22530bcec07ce33f07e7db4e15d10d1f788a528b97909806230e91d2477",
+  // Admin login (admin.html). Passcode private hai.
+  adminPassHash: "8acea02b11c8aa12e9c249fffdecd3d390f38dbb8da68a74e3b4e8d6c742950d",
   leadsEndpoint: ""               // optional GET endpoint returning a JSON array
 };

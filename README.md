@@ -41,7 +41,7 @@ window.BANWAO_CONFIG = {
   email: "",                      // optional
   instagram: "",                  // optional
   formEndpoint: "",               // optional — Formspree/Getform
-  adminPassHash: "7bfc...",       // admin login ka SHA-256 hash
+  adminPassHash: "...",           // admin login ka SHA-256 hash
   leadsEndpoint: ""               // optional GET JSON endpoint
 };
 ```
@@ -64,8 +64,8 @@ Ab submit hone par brief JSON format me aapke Formspree dashboard/email par aaye
 
 ## 3. Admin lead desk (`admin.html`)
 
-- URL: **`/admin.html`**
-- Default passcode: **`Banwao@2026`**
+- URL: **`/admin.html`** — site par link intentionally nahi hai, ise bookmark karein.
+- Passcode: **owner ke paas private hai** (repo me public nahi).
 - Session: **2 hours** (browser band karne par logout)
 - Dashboard: briefs search/filter, WhatsApp reply, phone copy, CSV export, local clear.
 
@@ -221,7 +221,7 @@ banwao/
 - [ ] Bina required field ke Next dabane par error dikhta hai.
 - [ ] Submit ke baad WhatsApp button sahi number kholta hai.
 - [ ] WhatsApp message English me project details ke saath khulta hai.
-- [ ] Admin login default passcode se khulta hai, galat passcode error dikhata hai.
+- [ ] Admin login apne private passcode se khulta hai, galat passcode error dikhata hai.
 - [ ] Admin dashboard me test brief dikhta hai, search/filter/CSV kaam karta hai.
 - [ ] Footer ke contact links update hue hain.
 - [ ] `#brief` par "Start a project" scroll karta hai.
@@ -238,7 +238,7 @@ Form visitor ki details sirf project inquiry ke liye collect karta hai. Agar aap
 ## 11. Live karne se pehle
 
 - `config.js` me **asli WhatsApp number** aur (optional) email bharein.
-- Admin passcode default se badalna hai toh `tools/passcode.html` use karein.
+- Admin passcode badalna ho toh `tools/passcode.html` use karein.
 - `index.html` me prices/copy final karein (abhi placeholder hain).
 - GitHub Pages deploy ke baad site URL kholkar form submit karke test karein.
 - WhatsApp Business profile par **Banwao** naam, 1-month line aur "message only" note set karein.
