@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Private Banwao lead desk for reviewing website project briefs." />
+  <meta name="theme-color" content="#F4EFE4" />
+  <title>Banwao — Lead desk</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&amp;family=Manrope:wght@400..800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="config.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="admin-header">
+    <div class="admin-wrap header-inner">
+      <a class="admin-brand" href="index.html" aria-label="Banwao — home">banwao<span>.</span></a>
+      <div class="header-actions">
+        <a class="header-link" href="index.html">View site</a>
+        <button class="header-link header-link--btn" id="logoutBtn" type="button" hidden>Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ LOGIN ============ -->
+    <section class="login-view" id="loginView">
+      <div class="login-card">
+        <div class="login-mark" aria-hidden="true">b<span>.</span></div>
+        <span class="mono">Owner access</span>
+        <h1>Welcome back.</h1>
+        <p class="login-sub">Lead desk kholne ke liye apna passcode daalein.</p>
+
+        <form id="loginForm" novalidate>
+          <label for="passcode">Passcode</label>
+          <div class="pass-wrap">
+            <input id="passcode" name="passcode" type="password" autocomplete="current-password" placeholder="Enter passcode" required />
+            <button id="togglePass" type="button" aria-label="Show passcode" aria-pressed="false">Show</button>
+          </div>
+          <p class="login-error" id="loginError" role="alert" hidden></p>
+          <button class="btn btn--primary" type="submit" id="loginBtn">Unlock lead desk</button>
+        </form>
+
+        <p class="login-foot">Passcode bhool gaye? <code>config.js</code> me <code>adminPassHash</code> reset karein.</p>
+      </div>
+      <p class="login-note">Sirf website projects. <span>·</span> Banwao lead desk</p>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="dashboard-view" id="dashboardView" hidden>
+      <div class="admin-wrap">
+        <div class="dash-head">
+          <div class="dash-title">
+            <span class="mono">Lead desk</span>
+            <h1>Project briefs.</h1>
+            <p>Is device par submit hue briefs yahan saved hain. Naye leads WhatsApp par bhi aate hain.</p>
+          </div>
+          <a class="btn btn--wa" id="openWa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.9c.2-.5.4-.5.7-.5h.6c.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.8l-.5.6c-.1.2-.2.4 0 .7.5.8 1.1 1.4 1.9 1.9.3.2.5.2.7 0l.6-.6c.2-.2.4-.3.7-.2l1.8.8c.3.1.5.3.5.6v.6c0 .5-.4 1.2-.8 1.4-.6.3-1.4.5-2.3.2-1.1-.3-2.6-1-4-2.4-1.4-1.4-2.1-2.9-2.4-4-.3-.9-.1-1.7.2-2.2Z" fill="currentColor"/></svg>
+            Open WhatsApp
+          </a>
+        </div>
+
+        <div class="stats" aria-label="Lead stats">
+          <div class="stat">
+            <span>Total briefs</span>
+            <strong id="statTotal">0</strong>
+          </div>
+          <div class="stat">
+            <span>This week</span>
+            <strong id="statWeek">0</strong>
+          </div>
+          <div class="stat stat--wide">
+            <span>Top project</span>
+            <strong id="statTop">—</strong>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="search" type="search" placeholder="Search name, phone, project..." aria-label="Search briefs" />
+          </div>
+          <select id="filterType" aria-label="Filter by project type">
+            <option value="">All projects</option>
+          </select>
+          <select id="sortBy" aria-label="Sort briefs">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+          <div class="toolbar-actions">
+            <button class="tool-btn" id="exportBtn" type="button">Export CSV</button>
+            <button class="tool-btn tool-btn--danger" id="clearBtn" type="button">Clear</button>
+          </div>
+        </div>
+
+        <p class="source-note" id="sourceNote">Source: this browser · Live leads: WhatsApp</p>
+
+        <div class="lead-list" id="leadList"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-mark" aria-hidden="true">b<span>.</span></div>
+          <h2>No briefs on this device yet.</h2>
+          <p>Form submit karke test karein. Real leads WhatsApp par aate hain — yahan sirf is browser ke saved briefs dikhte hain.</p>
+          <a class="btn btn--primary" href="index.html#brief">Open the brief form</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="admin-toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

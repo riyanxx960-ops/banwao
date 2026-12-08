@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F4EFE4" />
+  <title>Banwao — Passcode hash generator</title>
+  <style>
+    :root {
+      --paper: #f4efe4; --card: #fcfaf4; --ink: #161a14; --muted: #5e6358;
+      --line: rgba(22, 26, 20, 0.16); --orange: #f2542d; --lime: #d8f27a; --error: #b73426;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 28px;
+      background: radial-gradient(circle at 10% 0%, rgba(242,84,45,.1), transparent 38%), var(--paper);
+      color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    .card {
+      width: min(560px, 100%); background: var(--card); border: 1px solid var(--line);
+      border-radius: 22px; padding: 34px; box-shadow: 0 24px 60px rgba(22,26,20,.1);
+    }
+    .brand { font-family: Georgia, serif; font-size: 2rem; font-weight: 700; letter-spacing: -.04em; }
+    .brand span { color: var(--orange); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .62rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+    h1 { margin: 8px 0 8px; font-family: Georgia, serif; font-size: 2.3rem; line-height: 1; letter-spacing: -.04em; }
+    p { color: var(--muted); font-size: .9rem; }
+    label { display: block; margin: 22px 0 6px; font-size: .78rem; font-weight: 800; }
+    input {
+      width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px;
+      background: #fffdf8; font: inherit; font-size: 1rem; outline: none;
+    }
+    input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(242,84,45,.12); }
+    button {
+      margin-top: 12px; width: 100%; padding: 13px 16px; border: 0; border-radius: 10px;
+      background: var(--ink); color: var(--paper); font: inherit; font-size: .88rem; font-weight: 800;
+      cursor: pointer;
+    }
+    button:hover { background: var(--orange); color: #fff; }
+    button.secondary { margin-top: 8px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+    button.secondary:hover { background: var(--lime); color: var(--ink); }
+    .error { margin-top: 10px; color: var(--error); font-size: .8rem; font-weight: 700; }
+    .result { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+    code {
+      display: block; margin-top: 8px; padding: 12px; border-radius: 9px; background: var(--paper);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .68rem;
+      line-height: 1.55; word-break: break-all; white-space: pre-wrap;
+    }
+    .note { margin-top: 18px; padding: 12px 14px; border-left: 3px solid var(--orange); background: var(--paper); font-size: .78rem; color: var(--ink); }
+    .back { display: inline-block; margin-top: 18px; color: var(--muted); font-size: .78rem; font-weight: 700; }
+    .back:hover { color: var(--orange); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">banwao<span>.</span></div>
+    <div class="mono">Admin tool</div>
+    <h1>Passcode hash.</h1>
+    <p>Naya admin passcode daalein. Yahan se hash copy karke <strong>config.js</strong> me <strong>adminPassHash</strong> me paste karein.</p>
+
+    <label for="passcode">New passcode</label>
+    <input id="passcode" type="password" autocomplete="new-password" placeholder="Kam se kam 10 characters" />
+    <button id="generate" type="button">Generate SHA-256 hash</button>
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <div class="result" id="result" hidden>
+      <div class="mono">Hash</div>
+      <code id="hash"></code>
+      <button class="secondary" id="copy" type="button">Copy hash</button>
+    </div>
+
+    <p class="note">Hash ko <strong>config.js</strong> me paste karke commit/push karein. Purana passcode turant band ho jayega. Is page ko public repo me rakhna safe hai — ye sirf hash banata hai, passcode save nahi karta.</p>
+    <a class="back" href="../admin.html">← Back to admin login</a>
+  </main>
+
+  <script>
+    (function () {
+      var input = document.getElementById("passcode");
+      var button = document.getElementById("generate");
+      var error = document.getElementById("error");
+      var result = document.getElementById("result");
+      var hashEl = document.getElementById("hash");
+      var copyButton = document.getElementById("copy");
+
+      function showError(message) {
+        error.textContent = message;
+        error.hidden = !message;
+      }
+
+      button.addEventListener("click", function () {
+        showError("");
+        result.hidden = true;
+        var value = input.value.trim();
+        if (value.length < 10) {
+          showError("Passcode kam se kam 10 characters ka rakhein.");
+          input.focus();
+          return;
+        }
+        if (!window.crypto || !window.crypto.subtle || !window.TextEncoder) {
+          showError("Is browser me hashing support nahi hai. Page ko HTTPS par kholein.");
+          return;
+        }
+        window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)).then(function (buffer) {
+          var hash = Array.prototype.map.call(new Uint8Array(buffer), function (byte) {
+            return byte.toString(16).padStart(2, "0");
+          }).join("");
+          hashEl.textContent = hash;
+          result.hidden = false;
+          hashEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }).catch(function () {
+          showError("Hash generate nahi hua. Dobara try karein.");
+        });
+      });
+
+      copyButton.addEventListener("click", function () {
+        var text = hashEl.textContent;
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyButton.textContent = "Copied!";
+            window.setTimeout(function () { copyButton.textContent = "Copy hash"; }, 1800);
+          }).catch(fallback);
+        } else {
+          fallback();
+        }
+
+        function fallback() {
+          var area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          try {
+            document.execCommand("copy");
+            copyButton.textContent = "Copied!";
+            window.setTimeout(function () { copyButton.textContent = "Copy hash"; }, 1800);
+          } catch (e) {
+            showError("Copy nahi hua — hash manually select karein.");
+          }
+          area.remove();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

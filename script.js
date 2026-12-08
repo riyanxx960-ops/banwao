@@ -69,7 +69,7 @@
   function initContactLinks() {
     var waHref = hasWhatsApp
       ? "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(
-          "Hi Banwao! Mujhe apni website banwani hai. Kya aap help kar sakte hain?"
+          "Hi Banwao! I want to get a website built. Delivery in about 1 month, please. Can you share the price and next steps?"
         )
       : "";
     var emailHref = hasEmail
@@ -139,7 +139,7 @@
       header.classList.remove("nav-open");
       document.body.classList.remove("nav-open");
       toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Menu kholain");
+      toggle.setAttribute("aria-label", "Open menu");
     };
 
     toggle.addEventListener("click", function () {
@@ -147,7 +147,7 @@
       header.classList.toggle("nav-open", open);
       document.body.classList.toggle("nav-open", open);
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Menu band karein" : "Menu kholain");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
 
     $$("a", nav).forEach(function (link) {
@@ -320,7 +320,7 @@
 
       if (stepIndex === 1) {
         if (!radio("budget")) {
-          setError("budget", "Budget range chunein — ya “Pata nahi”.");
+          setError("budget", "Budget range chunein — ya “Not sure”.");
           ok = false;
         }
         if (!radio("timeline")) {
@@ -398,26 +398,26 @@
         name: val("name"),
         phone: val("phone"),
         email: val("email"),
-        contactPref: radio("contactPref") ? radio("contactPref").value : "WhatsApp",
         createdAt: new Date().toISOString(),
+        id: "lead_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
         source: window.location.href
       };
     }
 
     function buildBrief(data) {
       var lines = [
-        "NAYA WEBSITE BRIEF — Banwao",
+        "NEW WEBSITE BRIEF — Banwao",
         "--------------------------------",
-        "Naam: " + data.name,
+        "Name: " + data.name,
         "WhatsApp: " + data.phone,
         data.email ? "Email: " + data.email : null,
         data.businessName ? "Business: " + data.businessName : null,
         "",
         "Project: " + data.projectType,
-        "Features: " + (data.features.length ? data.features.join(", ") : "Abhi decide nahi kiya"),
+        "Features: " + (data.features.length ? data.features.join(", ") : "Not decided yet"),
         "Budget: " + data.budget,
         "Timeline: " + data.timeline,
-        "Contact preference: " + data.contactPref,
+        "Typical delivery: ~1 month",
         "",
         "Project details:",
         data.description,
@@ -442,7 +442,7 @@
         var key = "banwao_leads";
         var saved = JSON.parse(window.localStorage.getItem(key) || "[]");
         saved.unshift(data);
-        window.localStorage.setItem(key, JSON.stringify(saved.slice(0, 20)));
+        window.localStorage.setItem(key, JSON.stringify(saved.slice(0, 100)));
       } catch (error) {
         /* localStorage unavailable — ignore */
       }
@@ -451,7 +451,7 @@
     function setLoading(loading) {
       if (!submitBtn) return;
       submitBtn.disabled = loading;
-      submitBtn.innerHTML = loading ? "Bhej rahe hain…" : submitLabel;
+      submitBtn.innerHTML = loading ? "Sending…" : submitLabel;
     }
 
     function showSuccess(data, sent) {
@@ -465,9 +465,9 @@
 
       if (successLead) {
         if (sent) {
-          successLead.textContent = "Aapka brief receive ho gaya. Main 24 ghante me WhatsApp par reply karunga.";
+          successLead.textContent = "Aapka brief receive ho gaya. Main 24 ghante me WhatsApp par reply karunga. Typical delivery ~1 month.";
         } else if (hasWhatsApp) {
-          successLead.textContent = "Aapka brief ready hai. Neeche WhatsApp button se message karein — call nahi.";
+          successLead.textContent = "Aapka brief ready hai. Neeche WhatsApp button se message karein — call nahi. Main 24 ghante me reply karunga.";
         } else if (hasEmail) {
           successLead.textContent = "Aapka brief ready hai. Neeche email button se bhejein — main 24 ghante me reply karunga.";
         } else {
@@ -480,7 +480,7 @@
           ["Project", data.projectType],
           ["Budget", data.budget],
           ["Timeline", data.timeline],
-          ["Contact", data.contactPref + " · " + data.phone]
+          ["WhatsApp", data.phone]
         ];
         successSummary.innerHTML = rows.map(function (row) {
           return "<div><span>" + escapeHTML(row[0]) + "</span><b>" + escapeHTML(row[1]) + "</b></div>";
@@ -543,7 +543,7 @@
 
     function copyBrief() {
       if (!lastBrief) return;
-      var done = function () { showToast("Brief copy ho gaya"); };
+      var done = function () { showToast("Brief copied"); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(lastBrief).then(done).catch(function () {
           fallbackCopy();
@@ -561,7 +561,7 @@
         document.body.appendChild(area);
         area.select();
         try { document.execCommand("copy"); done(); }
-        catch (error) { showToast("Copy nahi hua — manually select karein."); }
+        catch (error) { showToast("Copy failed — select manually."); }
         area.remove();
       }
     }
@@ -577,7 +577,7 @@
       link.click();
       link.remove();
       window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      showToast("Brief download ho gaya");
+      showToast("Brief downloaded");
     }
 
     $$("[data-next]", form).forEach(function (button) {
@@ -645,7 +645,7 @@
         .catch(function (error) {
           console.error("[Banwao] Brief send failed:", error);
           showSuccess(data, false);
-          showToast("Auto-send fail hua — WhatsApp/email se bhejein.");
+          showToast("Auto-send failed — send it via WhatsApp/email.");
         })
         .finally(function () {
           setLoading(false);

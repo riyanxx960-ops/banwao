@@ -1179,6 +1179,8 @@ textarea { min-height: 108px; resize: vertical; }
   transition: color 0.2s;
 }
 .footer-col a:hover { color: var(--lime); }
+.footer-admin { color: rgba(244, 239, 228, 0.72); text-decoration: underline; text-underline-offset: 3px; }
+.footer-admin:hover { color: var(--lime); }
 .footer-bottom {
   display: flex; align-items: center; justify-content: space-between;
   gap: 20px; padding-top: 22px; font-size: 0.64rem;

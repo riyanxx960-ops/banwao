@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /tools/
 
 Sitemap: https://riyanxx960-ops.github.io/banwao/sitemap.xml
